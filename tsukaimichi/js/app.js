@@ -129,6 +129,22 @@ var App = (function () {
     return svg;
   }
 
+  /* iPhone の共有の形（四角から上向きの矢印）。押すと何が起きるかが伝わるように */
+  function shareIcon() {
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M12 3v12M7.5 7.5L12 3l4.5 4.5M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16');
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '1.8');
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+    return svg;
+  }
+
   /* ── 設定 ─────────────────────────────── */
 
   function renderSettings(host) {
@@ -156,6 +172,8 @@ var App = (function () {
     box.appendChild(kv('保存している量', '約 ' + (Math.round(Store.size() / 1000) / 10) + ' 万文字（上限の目安 250万）'));
     s3.appendChild(box);
     s3.appendChild(btn('btn btn-wide', 'バックアップを保存（JSON）', backup));
+    s3.appendChild(el('p', 'sheet-note',
+      '画面右上の「バックアップ」からも保存できます。iPhone では共有メニューの「"ファイル"に保存」で iCloud Drive を選ぶと、iCloud に残せます。'));
 
     var restore = el('label', 'btn btn-wide btn-file');
     restore.appendChild(el('span', null, 'バックアップから復元'));
@@ -195,9 +213,31 @@ var App = (function () {
     return sec;
   }
 
+  /**
+   * バックアップを書き出す。共有メニューが使えればそれを開く。
+   * iPhone では共有メニューの「"ファイル"に保存」から iCloud Drive に入れられる。
+   * ホーム画面から開いたアプリでは、ダウンロードだとプレビューの画面に行ってしまい
+   * 保存しにくいので、共有メニューを先に試す。
+   */
   function backup() {
     var name = 'tsukaimichi-' + UI.today() + '.json';
-    var blob = new Blob([Store.exportData()], { type: 'application/json' });
+    var text = Store.exportData();
+    var file = null;
+    try { file = new File([text], name, { type: 'application/json' }); } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      // share はタップの直後に呼ぶ必要がある。間に非同期の処理を挟まない
+      navigator.share({ files: [file], title: name }).catch(function (e) {
+        // 自分で閉じたときは何も言わない。それ以外は保存の方法を切り替えて確実に残す
+        if (e && e.name === 'AbortError') return;
+        download(text, name);
+      });
+      return;
+    }
+    download(text, name);
+  }
+
+  function download(text, name) {
+    var blob = new Blob([text], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -244,6 +284,11 @@ var App = (function () {
     var saved = Store.settings().view;
     if (VIEWS.some(function (v) { return v.key === saved; })) current = saved;
     pickMonth();
+
+    var share = document.getElementById('shareBtn');
+    share.appendChild(shareIcon());
+    share.appendChild(el('span', null, 'バックアップ'));
+    share.addEventListener('click', backup);
 
     document.getElementById('fab').addEventListener('click', function () {
       // 過去の月を見ているときは、その月の日付から入力を始める

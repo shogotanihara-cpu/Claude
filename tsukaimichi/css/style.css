@@ -78,6 +78,23 @@ button { cursor: pointer; }
 .brand { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .04em; }
 .tagline { margin: 0; font-size: 11px; color: var(--muted); }
 
+/* 右上のバックアップ。親指の届きにくい場所だが、毎日押すものではないので邪魔にならない側に置く */
+.sharebtn {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sharebtn svg { width: 16px; height: 16px; display: block; }
+
 .fchip {
   display: inline-flex;
   align-items: center;
