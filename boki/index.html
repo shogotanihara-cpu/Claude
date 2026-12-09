@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>シワケ - 簿記2級ドリル</title>
+<meta name="description" content="日商簿記2級の仕訳と論点を、すき間時間に繰り返し解くためのアプリ。間違えた問題は翌日・3日後・1週間後と出し直します。データはお使いの端末の中だけに保存されます。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="シワケ - 簿記2級ドリル">
+<meta property="og:description" content="日商簿記2級の仕訳と論点を、すき間時間に繰り返し解くためのアプリ。">
+<meta property="og:url" content="https://app.oshihitsuji.jp/boki/">
+<meta property="og:image" content="https://app.oshihitsuji.jp/boki/icons/icon-512.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="シワケ">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="appbar" id="appbar">
+  <h1 class="brand">シワケ</h1>
+  <p class="tagline">簿記2級ドリル</p>
+</header>
+
+<main id="viewHost" class="view"></main>
+
+<nav class="tabbar" id="tabbar" aria-label="画面の切り替え"></nav>
+
+<div class="sheet-host" id="sheetHost"></div>
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+<script src="js/ui.js"></script>
+<script src="js/bank.js"></script>
+<script src="js/store.js"></script>
+<script src="js/model.js"></script>
+<script src="js/drill.js"></script>
+<script src="js/today.js"></script>
+<script src="js/range.js"></script>
+<script src="js/record.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
